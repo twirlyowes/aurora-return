@@ -1,0 +1,15 @@
+name: AuroraReturn
+version: 1.0.0
+main: dev.aurora.returns.AuroraReturn
+api-version: "1.21"
+description: Return to your last death spot or the spot you left before your last teleport.
+author: twirlyowes
+commands:
+  return:
+    description: Return to your last death spot, or use /return tp for the spot before your last teleport.
+    usage: /return [tp]
+    permission: aurora.return
+permissions:
+  aurora.return:
+    description: Allows use of /return.
+    default: true

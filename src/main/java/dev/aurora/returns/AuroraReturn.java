@@ -1,7 +1,6 @@
 package dev.aurora.returns;
 
 import org.bukkit.Location;
-import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -15,8 +14,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-// /return       -> go back to where you last died.
-// /return tp    -> go back to the spot you left before your last teleport (works with BetterTPA, /warp, etc.).
+// /aret       -> go back to where you last died.
+// /aret tp    -> go back to the spot you left before your last teleport (works with BetterTPA, /warp, etc.).
 public final class AuroraReturn extends JavaPlugin implements Listener {
 
     private final Map<UUID, Location> lastDeath = new HashMap<>();
@@ -26,8 +25,8 @@ public final class AuroraReturn extends JavaPlugin implements Listener {
     public void onEnable() {
         getServer().getPluginManager().registerEvents(this, this);
         CommandExecutor executor = (sender, command, label, args) -> handle(sender, args);
-        if (getCommand("return") != null) {
-            getCommand("return").setExecutor(executor);
+        if (getCommand("aret") != null) {
+            getCommand("aret").setExecutor(executor);
         }
         getLogger().info("AuroraReturn enabled.");
     }
@@ -49,7 +48,7 @@ public final class AuroraReturn extends JavaPlugin implements Listener {
 
     private boolean handle(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("Only players can use /return.");
+            sender.sendMessage("Only players can use /aret.");
             return true;
         }
         boolean useTeleport = args.length > 0 && args[0].equalsIgnoreCase("tp");
